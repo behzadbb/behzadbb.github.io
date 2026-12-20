@@ -4,7 +4,7 @@
   const menu = document.querySelector('#menu');
   const nav = document.querySelector('#navigation');
   const items = [...nav.querySelectorAll('a')];
-  const sections = items.map(link => document.querySelector(link.hash));
+  const sections = items.map(link => link.hash ? document.querySelector(link.hash) : null);
   const header = document.querySelector('.header');
   root.classList.add('js');
 
@@ -33,6 +33,7 @@
   let queued = false;
   function activeSection() {
     queued = false;
+    if (!sections.every(Boolean) || document.body?.classList.contains("reading-case")) return;
     const cutoff = header.offsetHeight + Math.min(200,window.innerHeight*0.25);
     let active=0;
     sections.forEach((section,i) => { if(section.getBoundingClientRect().top <= cutoff) active=i; });
@@ -54,21 +55,23 @@
 
   const hero = document.querySelector('.hero-inner');
   const art = document.querySelector('.hero-visual img');
-  const animate = matchMedia('(min-width: 49rem) and (hover:hover) and (prefers-reduced-motion: no-preference)');
-  function moveArt(x,y) {
-    art.style.setProperty('--dx',x+'px');
-    art.style.setProperty('--dy',y+'px');
+  if (hero && art) {
+    const animate = matchMedia('(min-width: 49rem) and (hover:hover) and (prefers-reduced-motion: no-preference)');
+    function moveArt(x,y) {
+      art.style.setProperty('--dx',x+'px');
+      art.style.setProperty('--dy',y+'px');
+    }
+    hero.addEventListener('pointermove',event=>{
+      if(!animate.matches) return;
+      const r=hero.getBoundingClientRect();
+      moveArt((event.clientX-r.left-r.width/2)/r.width*16,(event.clientY-r.top-r.height/2)/r.height*10);
+    },{passive:true});
+    hero.addEventListener('pointerleave',()=>moveArt(0,0));
   }
-  hero.addEventListener('pointermove',event=>{
-    if(!animate.matches) return;
-    const r=hero.getBoundingClientRect();
-    moveArt((event.clientX-r.left-r.width/2)/r.width*16,(event.clientY-r.top-r.height/2)/r.height*10);
-  },{passive:true});
-  hero.addEventListener('pointerleave',()=>moveArt(0,0));
 
   // Native, inline details remain usable when scripts or modal dialogs are unavailable.
   const modal = document.querySelector('#study');
-  if(typeof modal.showModal === 'function') {
+  if(modal && typeof modal.showModal === 'function') {
     const host=modal.querySelector('.dialog-content');
     let trigger;
     document.querySelectorAll('.project').forEach(card=>{
@@ -82,7 +85,11 @@
         const title=document.createElement('h2');
         title.id='study-title';
         title.textContent=card.querySelector('h3').textContent;
-        host.replaceChildren(card.querySelector('.kicker').cloneNode(true),title,card.querySelector('.study').cloneNode(true));
+        const read=card.querySelector('.read-study').cloneNode(true);
+        read.classList.add('full-study');
+        read.textContent='Read the full case study';
+        read.addEventListener('click',()=>modal.close());
+        host.replaceChildren(card.querySelector('.kicker').cloneNode(true),title,card.querySelector('.study').cloneNode(true),read);
         modal.showModal();
         modal.scrollTop=0;
       });

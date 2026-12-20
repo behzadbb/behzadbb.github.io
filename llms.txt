@@ -1,0 +1,20 @@
+# Behzad Bagheri Behrooz
+
+> Senior machine learning engineer in Tehran, Iran. I work remotely with Eastern Pharmaceutical Group in Sydney, Australia, on medical NLP and pharmaceutical evidence retrieval.
+
+## Portfolio
+
+- [Profile](https://behzadbb.github.io/): Experience, skills, education, credentials and contact links.
+- [Questions about my work](https://behzadbb.github.io/#questions): Healthcare AI, AI agents and location.
+
+## Project notes
+
+- [Finding pharmaceutical evidence with RAG](https://behzadbb.github.io/work/pharmaceutical-evidence-rag/): A retrieval system that helps prepare evidence packages for regulatory review.
+- [Software and data science in insurance](https://behzadbb.github.io/work/health-insurance-software/): Software and API management for an insurer, alongside data science work on risk and fraud.
+- [Aspect-based sentiment analysis in Persian](https://behzadbb.github.io/work/persian-sentiment-analysis/): A deep learning study of how people describe different aspects of the same product or service.
+
+## Professional profiles
+
+- [LinkedIn](https://www.linkedin.com/in/behzad-b/)
+- [GitHub](https://github.com/behzadbb)
+- [Kaggle](https://www.kaggle.com/behzadb)
